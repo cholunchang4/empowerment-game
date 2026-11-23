@@ -69,6 +69,15 @@ body.hl-open { overflow: hidden; }
 .hl-spin { width: 28px; height: 28px; margin: 4px 0 8px; border-radius: 50%; border: 3px solid #DAD3C3; border-top-color: #3B3F7A; animation: hl-spin 1s linear infinite; }
 @keyframes hl-spin { to { transform: rotate(360deg); } }
 .hl-cloudnote { margin-top: 8px; font-weight: 600; }
+/* 下載進度（2026-11-23 載入修正）：讓人知道還在下載、不是當掉 */
+.hl-bar { width: min(260px, 100%); height: 8px; margin: 2px 0 0; border: 0; border-radius: 999px; background: #E4DDCD; accent-color: #3B3F7A; overflow: hidden; }
+.hl-bar[hidden] { display: none; }
+.hl-bar::-webkit-progress-bar { background: #E4DDCD; border-radius: 999px; }
+.hl-bar::-webkit-progress-value { background: #3B3F7A; border-radius: 999px; }
+.hl-bar::-moz-progress-bar { background: #3B3F7A; border-radius: 999px; }
+.hl-progress { min-height: 1.5em; margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #3D4068; font-variant-numeric: tabular-nums; }
+/* 回報代碼：小字，給回報截圖用 */
+.hl-code { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #55587E; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 @media (max-width: 380px) {
   .hl-overlay { padding: 16px 12px; }
   .hl-box { padding: 24px 18px 18px; }
