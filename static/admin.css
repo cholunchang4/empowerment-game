@@ -1,0 +1,67 @@
+/* 後台（admin.html）：只給管理者看總數。顏色沿用遊戲登入卡的靛色＋象牙白＋曙光杏色；大字、電腦＋Chrome 為主，手機也看得到 */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+.adm-body { margin: 0; min-height: 100vh; background: radial-gradient(120% 80% at 50% 0%, #2B2E66 0%, #1C1E45 60%, #14153A 100%);
+  color: #23264F; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; }
+.adm { width: min(1240px, calc(100% - 32px)); margin: 20px auto; padding: 24px 28px 20px; border-radius: 22px; background: #FBF7EF;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.adm:not([data-state="ok"]) { width: min(520px, calc(100% - 32px)); margin-top: 8vh; text-align: center; }
+.adm-badge { display: inline-block; margin: 0 0 10px; padding: 4px 12px; border-radius: 999px; background: #EEE8F6; border: 1px solid #CFC6E4;
+  color: #3B3F7A; font-size: 14px; font-weight: 600; }
+.adm h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.35; color: #1C1E45; }
+.adm h1:focus { outline: none; }
+.adm h2 { margin: 0 0 10px; font-size: 19px; color: #1C1E45; }
+.adm-text { margin: 0 0 14px; font-size: 16px; line-height: 1.75; color: #3D4068; }
+.adm-text b { color: #1C1E45; word-break: break-all; }
+.adm-small { font-size: 14px; }
+.adm-tight { margin-bottom: 2px; }
+.adm-form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.adm-label { font-size: 15px; font-weight: 600; }
+.adm-input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #8A8DB8; border-radius: 12px; font: inherit; font-size: 17px; color: #1C1E45; background: #fff; }
+.adm-input:focus { outline: 3px solid rgba(244, 168, 107, .55); outline-offset: 1px; border-color: #3B3F7A; }
+.adm-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.adm-check input { width: 22px; height: 22px; margin: 0; accent-color: #3B3F7A; flex: none; }
+.adm-btn { min-height: 44px; padding: 8px 18px; border: 1.5px solid #3B3F7A; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700;
+  color: #1C1E45; background: #fff; cursor: pointer; }
+.adm-primary { border-color: transparent; background: #F4A86B; box-shadow: 0 6px 16px rgba(244, 168, 107, .35); }
+.adm-btn:disabled { opacity: .6; cursor: default; }
+.adm-btn:focus-visible, .adm-check input:focus-visible { outline: 3px solid #3B3F7A; outline-offset: 2px; }
+.adm-msg { min-height: 1.4em; margin: 12px 0 0; font-size: 15px; color: #3D4068; }
+.adm-msg.err { color: #A3261F; font-weight: 600; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.adm-code { margin: 14px 0 0; font-size: 13px; color: #6B6E93; }
+.adm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.adm-time { margin: 0; font-size: 16px; color: #3D4068; }
+.adm-time b { color: #1C1E45; font-variant-numeric: tabular-nums; }
+.adm-rule { margin: 0 0 14px; padding: 8px 14px; border-radius: 10px; background: #FFF1E3; border: 1px solid #F1C9A3; font-size: 15px; line-height: 1.6; color: #5A3B1C; }
+.adm-rule p { margin: 0; }
+.adm-rule p + p { margin-top: 2px; font-weight: 700; }
+.adm-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 14px; }
+.adm-row > * { flex: 1 1 320px; }
+.adm-card { padding: 14px 18px; border-radius: 16px; background: #fff; border: 1px solid #E2DCEC; }
+/* 兩張大卡：標題、數字、說明三條線對齊（數字列固定 44px 高，「少於 5」只縮字、不縮高） */
+.adm-big { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; row-gap: 4px; }
+.adm-big h2 { margin: 0; min-width: 4.5em; }
+.adm-num { margin: 0; height: 44px; display: flex; align-items: center; font-size: 38px; font-weight: 800; line-height: 1; color: #1C1E45; font-variant-numeric: tabular-nums; }
+.adm-note { margin: 0; grid-column: 1 / -1; font-size: 14px; color: #5B5E86; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 18px; table-layout: fixed; }
+.adm-view .adm-table thead th:first-child { width: 20%; text-align: left; }
+.adm-table th, .adm-table td { padding: 7px 10px; border-bottom: 1px solid #ECE7F3; text-align: center; }
+.adm-table thead th { font-size: 15px; color: #5B5E86; font-weight: 600; }
+.adm-table tbody th { text-align: left; font-weight: 600; color: #23264F; white-space: nowrap; }
+.adm-table td { font-weight: 700; color: #1C1E45; font-variant-numeric: tabular-nums; }
+/* 「少於 5」：淡杏底標籤（被遮罩的格子，不是警示色）；0：淡一點，讓有人數的格子跳出來 */
+.adm-val.small { display: inline-block; padding: 0 8px; border-radius: 6px; background: #FFF1E3; color: #7A5A1E; font-weight: 600; }
+.adm-val.zero { color: #5B5E86; font-weight: 600; }
+.adm-num .adm-val.small { font-size: 26px; line-height: 38px; }
+.adm-num .adm-val.zero { font-weight: 700; }
+.adm-games { width: 100%; }
+.adm-games thead th:first-child { width: 16%; }
+.adm-games thead th:last-child { width: 20%; }
+.adm-games thead th:nth-child(1), .adm-games thead th:nth-child(2) { text-align: left; }
+.adm-games td.adm-day { font-weight: 600; color: #5B5E86; text-align: left; white-space: nowrap; }
+.adm-games tbody th { white-space: normal; }
+.adm:not([data-state="ok"]) .adm-text { text-wrap: balance; }
+.adm-foot { margin: 6px 0 0; font-size: 13px; color: #6B6E93; text-align: right; }
+.adm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-height: 700px) { .adm { margin: 12px auto; padding: 18px 24px 14px; } .adm-table th, .adm-table td { padding: 5px 10px; } .adm h1 { font-size: 23px; } }

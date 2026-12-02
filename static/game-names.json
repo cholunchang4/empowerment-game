@@ -1,0 +1,20 @@
+{
+  "_說明": "後台用的小遊戲代號 → 簡短中性名稱（2026-12-01 第 2 輪）。不是遊戲裡的標題：多數標題和內容包的句子相同，放進公開外殼會被 tools/scan_shell.py 擋下，所以改寫成中性描述。不能加放行清單。新增小遊戲時在這裡補一行（tools/tests/test_stats_view.py 會檢查有沒有漏）。網頁後台（admin.js）和 tools/stats_view.py 共用這份。",
+  "names": {
+    "tune":    { "day": 1, "name": "無線電對話判斷" },
+    "pit":     { "day": 1, "name": "換胎分工" },
+    "early":   { "day": 1, "name": "早點講" },
+    "gate":    { "day": 2, "name": "閘門判斷" },
+    "spot":    { "day": 2, "name": "車庫找不同" },
+    "wing":    { "day": 2, "name": "前翼更換節拍" },
+    "slider":  { "day": 3, "name": "落點判斷" },
+    "handoff": { "day": 3, "name": "分派工作卡" },
+    "map2":    { "day": 3, "name": "兩人合畫路線" },
+    "panel":   { "day": 4, "name": "控制台微調判斷" },
+    "sweep":   { "day": 4, "name": "清道夫" },
+    "flip":    { "day": 5, "name": "鐵則判斷" },
+    "walk":    { "day": 5, "name": "決策樹練習" },
+    "credit":  { "day": 5, "name": "成果配對翻牌" },
+    "holdoff": { "day": 5, "name": "紅旗前不插手" }
+  }
+}

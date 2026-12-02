@@ -5625,6 +5625,57 @@ html[data-input="pointer"] .fsl :is(.fsl-btn, .fsl-say):focus-visible::after { d
 @supports not (hanging-punctuation: first) {
   .fsl .fsl-gatedesk > .fsl-setting small { word-break: keep-all; overflow-wrap: break-word; }
 }
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 719px) {
+  .fsl .fsl-gatedesk .fsl-avatars { grid-template-columns: repeat(6, minmax(0, 68px)); justify-content: start; gap: 8px; }
+  .fsl .fsl-gatedesk .fsl-avatar-opt { position: relative; padding: 4px; }
+  .fsl .fsl-gatedesk .fsl-avatar-opt img, [data-text="lg"] .fsl .fsl-gatedesk .fsl-avatar-opt img { width: 100%; max-width: 60px; }
+  .fsl .fsl-gatedesk .fsl-avatar-opt small { position: absolute; right: 1px; bottom: 1px; min-width: 24px; box-sizing: border-box; padding: 0 5px; border-radius: 12px; text-align: center; white-space: nowrap;
+    background: var(--indigo-900); color: var(--ivory-100); box-shadow: 0 0 0 1.5px rgba(205,207,232,.55); font: 800 16px/24px var(--font-num); }
+  .fsl .fsl-gatedesk .fsl-avatar-opt[aria-checked="true"] small { background: var(--apricot-500); color: var(--indigo-900); box-shadow: 0 0 0 1.5px var(--indigo-900); }
+  .fsl .fsl-gatedesk .fsl-av-w { display: none; }
+}
+@media (max-width: 899px) { .fsl .fsl-gatedesk .fsl-avatar-opt small { white-space: nowrap; } }
+@media (max-width: 599px) {
+  .fsl .fsl-gatedesk .fsl-av-w { display: none; }
+  .fsl .fsl-gatedesk .fsl-avatar-opt small { font: 800 20px/1.2 var(--font-num); color: var(--ivory-100); }
+}
+.fsl .fsl-flow .fsl-msg--sent { direction: rtl; }
+.fsl .fsl-flow .fsl-msg--sent > * { direction: ltr; }
+.fsl .fsl-flow .fsl-msg--sent > .fsl-msg__b { justify-self: right; width: fit-content; max-width: min(100%, 22em); padding-left: 18px; padding-right: 22px;
+  box-shadow: inset -4px 0 0 var(--teal-600), 0 0 0 1px rgba(28,30,69,.1), 0 18px 36px -24px rgba(28,30,69,.5); }
+@media (min-width: 900px) and (max-width: 1599px) and (min-height: 520px) {
+  .fsl .fsl-stage.fsl-stage--map > .fsl-scroll > .fsl-flow { align-content: start; padding-top: 8px; padding-left: 12px; column-gap: 8px; }
+}
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 699px) {
+  [data-text="lg"] .fsl .fsl-wbbubbles { position: static; height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px 3% 2px; }
+  [data-text="lg"] .fsl .fsl-wbbubble { position: relative; left: auto !important; bottom: auto; width: auto; transform: none; padding: 6px 6px 7px; border-radius: 12px; }
+  [data-text="lg"] .fsl .fsl-wbbubble::after { bottom: auto; top: -8.5px; border-width: 2.5px 0 0 2.5px; border-radius: 3px 0 0 0; }
+}
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 860px) {
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) {
+    --knob: 88px; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; column-gap: 14px; row-gap: 8px; align-items: center; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-center {
+    grid-column: 1; grid-row: 1; margin: 0 0 8px; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-center > .fsl-lock { white-space: nowrap; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-knobwrap {
+    grid-column: 1; grid-row: 2 / span 2; align-self: start; width: auto; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-lockhint {
+    grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: start; margin: 0; text-align: left; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox { display: contents; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-msg {
+    grid-column: 2; grid-row: 3; align-self: start; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-msg :is(img, .fsl-face-fallback) { width: 44px; height: 44px; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-msg .fsl-msg__b { padding: 10px 12px 12px 18px; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-msg .fsl-msg__t { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  [data-text="lg"] .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-msg .fsl-msg__t { font-size: 20px; }
+  @supports (hanging-punctuation: allow-end) {
+    .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-msg .fsl-msg__t { display: block; max-width: 7.6em; word-break: normal; hanging-punctuation: allow-end; }
+    .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-lockhint { word-break: normal; hanging-punctuation: allow-end; text-wrap: wrap; max-width: calc(9.6em + 28px); }
+  }
+  .fsl .fsl-stage[data-theme="monday"] .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-lockhint { background: #fff; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > :not(.fsl-msg) { grid-column: 1 / -1; }
+  .fsl .fsl-stage .fsl-knobzone--lock.fsl-knobzone--mon.is-open:not(:has(.fsl-knobwrap--wheel)):has(> .fsl-replybox--right) > .fsl-replybox > .fsl-h3 { margin-top: 6px; }
+}
 :root { --a-dur-day: 2000ms; --a-dur-finale: 3000ms; --a-band-a: #E08B48; --a-band-b: #FFC48F; --a-band-c: #F4A86B; --a-red-on: #FF5A5F; }
 [data-motion="reduce"] { --a-dur-day: 160ms; --a-dur-finale: 160ms; }
 @media (prefers-reduced-motion: reduce) { :root { --a-dur-day: 160ms; --a-dur-finale: 160ms; } }
