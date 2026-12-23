@@ -10,6 +10,7 @@ body.hl-open { overflow: hidden; }
   color: #3B3F7A; font-size: 13px; font-weight: 600; }
 .hl-box h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.4; color: #1C1E45; }
 .hl-box h1:focus { outline: none; }
+.hl-phr { white-space: nowrap; }   /* 整合 12-23：標題的小段不換行＝只斷在標點後面（host.js › phrases） */
 .hl-text { margin: 0 0 18px; font-size: 15px; line-height: 1.75; color: #3D4068; word-break: break-word; }
 .hl-text b { color: #1C1E45; font-weight: 700; word-break: break-all; }
 .hl-form { display: flex; flex-direction: column; gap: 10px; text-align: left; }

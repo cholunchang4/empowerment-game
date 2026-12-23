@@ -1,4 +1,4 @@
-/* 後台（admin.html）：只給管理者看總數。顏色沿用遊戲登入卡的靛色＋象牙白＋曙光杏色；大字、電腦＋Chrome 為主，手機也看得到 */
+/* 後台（admin.html）：遊戲管理者看不記名總數和同事進度（記名，fb1221）。顏色沿用遊戲登入卡的靛色＋象牙白＋曙光杏色；大字、電腦＋Chrome 為主，手機也看得到 */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 .adm-body { margin: 0; min-height: 100vh; background: radial-gradient(120% 80% at 50% 0%, #2B2E66 0%, #1C1E45 60%, #14153A 100%);
@@ -65,3 +65,114 @@ html { -webkit-text-size-adjust: 100%; }
 .adm-foot { margin: 6px 0 0; font-size: 13px; color: #6B6E93; text-align: right; }
 .adm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-height: 700px) { .adm { margin: 12px auto; padding: 18px 24px 14px; } .adm-table th, .adm-table td { padding: 5px 10px; } .adm h1 { font-size: 23px; } }
+/* ---- 分頁列與「開放設定（路燈）」（第 6 批 2026-12-17）---- */
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #E2DCEC; }
+.adm-tab { min-height: 44px; padding: 8px 16px; border: 1.5px solid #CFC6E4; border-radius: 999px; background: #fff; font: inherit; font-size: 15px; font-weight: 700; color: #3B3F7A; cursor: pointer; }
+.adm-tab.is-on { background: #3B3F7A; border-color: #3B3F7A; color: #fff; }
+.adm-tab--out { margin-left: auto; }
+.adm-tab:focus-visible { outline: 3px solid #F4A86B; outline-offset: 2px; }
+.adm-h2 { font-size: 21px !important; }
+.adm-h2:focus { outline: none; }
+.adm-alert { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #FFF1E3; border: 1px solid #F1C9A3; color: #5A3B1C; font-size: 15px; font-weight: 700; }
+.adm-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0 0 10px; padding: 6px 12px; border: 1px solid #E2DCEC; border-radius: 12px; background: #fff; }
+.adm-filter legend { padding: 0 6px; font-size: 14px; font-weight: 700; color: #5B5E86; }
+.adm-radio { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; cursor: pointer; }
+.adm-radio input { width: 18px; height: 18px; margin: 0; accent-color: #3B3F7A; }
+.adm-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid #E2DCEC; background: #fff; }
+.adm-unlock, .adm-log { font-size: 15px; table-layout: auto; }
+.adm-unlock th, .adm-unlock td, .adm-log th, .adm-log td { padding: 6px 8px; }
+.adm-unlock td, .adm-log td { font-weight: 600; }
+.adm-unlock tbody th { white-space: normal; min-width: 11em; }
+.adm-unlock tr.is-remind { background: #FFF8EF; }
+.adm-left { text-align: left !important; }
+.adm-btn--sm { min-height: 36px; padding: 4px 14px; font-size: 14px; }
+.adm-st { display: inline-block; margin: 1px 2px; padding: 1px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.adm-st--lock { background: #ECEAF2; color: #5B5E86; }
+.adm-st--follow { background: #fff; color: #5B5E86; border-color: #CFC6E4; }
+.adm-st--draft { background: #fff; color: #3B3F7A; border: 1px dashed #8A8DB8; }
+.adm-st--scheduled { background: #E8EEFB; color: #24407A; }
+.adm-st--live { background: #FFE6CC; color: #7A3E0A; }
+.adm-st--open { background: #E3F2E6; color: #1F5A2C; }
+.adm-st--paused { background: #F3E3E3; color: #7A2424; }
+.adm-warn { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; background: #FFF1E3; color: #7A5A1E; font-size: 12px; font-weight: 700; }
+.adm-sub { display: block; font-size: 12px; font-weight: 600; color: #8A5A1E; }
+.adm-edit-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.adm-edit .adm-input { min-height: 42px; font-size: 16px; }
+.adm-num-in { max-width: 12em; }
+.adm-side { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 12px; }
+.adm-preview, .adm-impact { padding: 12px 16px; border-radius: 14px; background: #fff; border: 1px solid #E2DCEC; }
+.adm-preview h3, .adm-impact h3, .adm-set h3 { margin: 0 0 6px; font-size: 16px; color: #1C1E45; }
+.adm-preview .adm-text, .adm-impact .adm-text { margin: 0 0 6px; font-size: 15px; line-height: 1.6; }
+.adm-bad { color: #A3261F !important; font-weight: 700; }
+.adm-warnline { margin: 0 0 6px; color: #7A4A0A; font-weight: 700; font-size: 15px; }
+.adm-actions--left { justify-content: flex-start; margin-top: 12px; }
+.adm-ok { color: #1F5A2C; font-weight: 700; }
+.adm-set { max-width: 720px; }
+.adm-dlg { max-width: min(520px, calc(100% - 32px)); padding: 20px 24px; border: none; border-radius: 18px; background: #FBF7EF; color: #23264F; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.adm-dlg::backdrop { background: rgba(20, 21, 58, .55); }
+.adm-dlg h2 { margin: 0 0 10px; font-size: 19px; }
+.adm-dlg .adm-actions { justify-content: flex-end; margin-top: 8px; }
+@media (max-width: 900px) { .adm-edit-grid { grid-template-columns: 1fr; } .adm-side { position: static; } }
+
+/* fb-B 後台「同事進度」分頁（fb1221，美術總監 2026-12-21 admin-roster.css 原樣併入；最後幾行是程式補的）。沿用 admin.css 的色與 .adm-* 元件；不在遊戲外殼 3 MB 內 */
+.adm-roster-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:0 0 10px}
+.adm-roster-bar .adm-filter{margin:0;flex:1 1 560px}
+.adm-chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1.5px solid #CFC6E4;border-radius:999px;background:#fff;font-size:15px;font-weight:700;color:#3B3F7A;cursor:pointer}
+.adm-chk input{width:18px;height:18px;margin:0;accent-color:#3B3F7A}
+.adm-chk:has(input:checked){background:#EEE8F6;border-color:#3B3F7A}
+.adm-chk:focus-within{outline:3px solid #F4A86B;outline-offset:2px}
+.adm-chk .adm-input{width:4.2em;min-height:32px;padding:2px 8px;font-size:15px;border-radius:8px}
+.adm-sel,.adm-search{min-height:40px;padding:4px 10px;border:1.5px solid #CFC6E4;border-radius:10px;font:inherit;font-size:15px;color:#1C1E45;background:#fff}
+.adm-search{width:14em}
+.adm-sel:focus-visible,.adm-search:focus-visible{outline:3px solid #F4A86B;outline-offset:1px}
+.adm-count{margin:0;font-size:15px;color:#3D4068}
+.adm-count b{font-size:18px;color:#1C1E45;font-variant-numeric:tabular-nums}
+.adm-export{display:inline-flex;align-items:center;gap:8px}
+.adm-export svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 表格 */
+.adm-roster{font-size:15px;table-layout:auto;min-width:1180px}
+.adm-roster th,.adm-roster td{padding:8px 10px;white-space:nowrap}
+.adm-roster thead th{position:sticky;top:0;z-index:1;background:#F6F3FA;font-size:14px;color:#3D4068}
+.adm-roster tbody tr:nth-child(even){background:#FCFAF6}
+.adm-roster tbody tr:hover{background:#F3EEF9}
+.adm-roster td{font-weight:600;text-align:center}
+.adm-roster .adm-who{position:sticky;left:0;z-index:2;text-align:left;background:inherit;min-width:13em;box-shadow:1px 0 0 #ECE7F3}
+.adm-roster thead .adm-who{z-index:3;background:#F6F3FA}
+.adm-roster tbody .adm-who{background:#fff}
+.adm-roster tbody tr:nth-child(even) .adm-who{background:#FCFAF6}
+.adm-who b{display:block;font-size:16px;color:#1C1E45}
+.adm-who small{display:block;font-size:13px;font-weight:500;color:#5B5E86}
+/* 排序鈕：整個表頭是按鈕；aria-sort 決定箭頭 */
+.adm-sort{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 4px;border:0;background:none;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.adm-sort::after{content:"";width:0;height:0;border:5px solid transparent;border-top-color:#A9ACD6;margin-top:5px}
+th[aria-sort="descending"] .adm-sort{color:#1C1E45}th[aria-sort="descending"] .adm-sort::after{border-top-color:#3B3F7A}
+th[aria-sort="ascending"] .adm-sort{color:#1C1E45}th[aria-sort="ascending"] .adm-sort::after{border-top-color:transparent;border-bottom-color:#3B3F7A;margin-top:-5px}
+.adm-sort:focus-visible{outline:3px solid #F4A86B;outline-offset:1px;border-radius:6px}
+/* 9 堂課／8 本筆記：數字＋小格（滑過看日期；讀屏念「上完 7 堂，共 9 堂」） */
+.adm-cells{display:inline-flex;align-items:center;gap:8px}
+.adm-cells b{min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums;color:#1C1E45}
+.adm-cells span{display:inline-flex;gap:2px}
+.adm-cells i{width:8px;height:16px;border-radius:2px;background:#E4E0EE}
+.adm-cells i.on{background:#3B3F7A}
+.adm-cells--nb i.on{background:#24398F}
+.adm-dim{color:#6B6E93 !important;font-weight:500 !important}
+.adm-yes{display:inline-block;padding:0 8px;border-radius:6px;background:#E3F2E6;color:#1F5A2C;font-weight:700}
+/* 值日生櫃（卓倫 12-22）：x／9，蓋滿的列下面一行小字日期 */
+.adm-duty-dd{display:block;font-size:12px;font-weight:500;color:#5B5E86;font-variant-numeric:tabular-nums}
+.adm-view-chip{display:inline-block;padding:0 8px;border-radius:6px;background:#EEE8F6;color:#3B3F7A;font-size:13px;font-weight:700}
+.adm-roster td.adm-n{font-variant-numeric:tabular-nums;color:#1C1E45}
+.adm-empty{padding:28px 16px;text-align:center;color:#3D4068;font-size:16px;line-height:1.7}
+.adm-empty b{display:block;font-size:18px;color:#1C1E45}
+@media (max-width:640px){
+  .adm{padding:18px 14px 14px;width:calc(100% - 16px);margin:8px auto}
+  .adm-roster-bar .adm-filter{flex-basis:100%}
+  .adm-search{width:100%}
+  .adm-roster .adm-who{min-width:9em}
+  .adm-roster-bar>.adm-export{width:100%;justify-content:center}
+}
+/* fb-B 程式補：頁首提醒與淡字、展開欄、清除篩選按鈕 */
+.adm-roster-warn{margin:0 0 12px;color:#3D4068}
+.adm-roster-warn b{color:#1C1E45}
+.adm-roster-dim{color:#6B6E93}
+.adm-roster .adm-ex{font-size:14px;font-weight:600}
+.adm-filter .adm-btn--sm{min-height:40px}
